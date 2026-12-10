@@ -11,7 +11,7 @@ Bu alohida repo; asosiy saytga ko'chirish dasturchi bilan kelishiladi.
 - Texnologiya: [Astro 7](https://astro.build), statik HTML, faqat kichik skriptlar (menyu, formalar, telefon havolasi).
 - Shrift: Archivo (o'zimizda, 35 KB). Tashqi CDN va kuzatuv skriptlari yo'q.
 - Suratlar: **vaqtinchalik** bepul litsenziyali suratlar (Wikimedia Commons), mualliflari `/credits/` da. Haqiqiy Lion King suratlari kelganda almashtiriladi.
-- Logotip: hozirgi oq fonli JPG'dan shaffof PNG/WebP yasalgan (`public/brand/`). Asl SVG kutilmoqda.
+- Logotip: jonli saytdagi yangi logo (qalqonli sher + "LION KING / TRANSPORT CORP", 09.12.2026) dan yasalgan: `public/brand/logo-*` (oq fon uchun), `logo-light-*` (qora fon uchun, oq yozuv), `favicon-32.png`, `apple-touch-icon.png` va `public/favicon.ico`. Asl SVG kutilmoqda.
 
 ## Ishga tushirish
 
@@ -59,7 +59,7 @@ Batafsil: [docs/sitemap.md](docs/sitemap.md), [docs/design-system.md](docs/desig
 | Hero'da Adobe Stock namunasi, xira | Vaqtinchalik CC0 surat (1920px); haqiqiy surat kutilmoqda |
 | Fleet sahifasida rasm yo'q | Fleet sahifasida suratlar (vaqtinchalik, "Sample photo") |
 | Oq fonda oltin matn o'qilmaydi, legal sahifalar ko'k | Oq fonda to'q oltin (#7A5F0E, 6:1); legal sahifalar brend ranglarida |
-| Logotip oq fonli JPG | Shaffof PNG/WebP (vaqtincha), SVG kutilmoqda |
+| Logotip oq fonli JPG | Jonli saytdagi yangi logodan shaffof PNG/WebP (11.12.2026), SVG kutilmoqda |
 | Ishonch bloki yo'q, tasdiqlanmagan da'volar | "Amazon DSP", "FMCSA fully compliant", "98%", "$100k+" olib tashlandi; USDOT/MC va sharhlar `site.ts` ga qo'shilsa o'zi chiqadi |
 | Raqamlar zid (100+ va ~10 haydovchi) | Hamma joyda bir xil: 10 truck, 10 driver, 2015, 1,000+, 48 |
 | Ijtimoiy havolalar "#", hamma "Learn more" bitta sahifaga | "#" havolalar yo'q (haqiqiy havola kelguncha yashirin); har "Learn more" o'z xizmatiga |

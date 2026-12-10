@@ -177,14 +177,16 @@ ul { margin: 0; padding: 0; }
 .site-header__bar { display: flex; align-items: center; gap: var(--s5); height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--hdr-fg); text-decoration: none; flex-shrink: 0; }
 .brand:hover { color: var(--hdr-fg); }
-.brand img { height: 46px; width: auto; }
+/* Shield + wordmark logo (2.3:1): taller than the old banner logo so the lettering stays readable */
+.brand img { height: 52px; width: auto; }
+@media (min-width: 1024px) { .brand img { height: 60px; } }
 .brand__name { font-weight: 800; font-size: 1.1875rem; letter-spacing: .01em; line-height: 1; white-space: nowrap; }
 .brand__name span { font-weight: 500; }
 @media (max-width: 400px) {
-  .brand img { height: 38px; }
+  .brand img { height: 46px; }
   .site-header__bar { gap: var(--s3); }
 }
-@media (max-width: 359px) { .brand img { height: 33px; } }
+@media (max-width: 359px) { .brand img { height: 40px; } }
 .nav { display: none; }
 .nav ul { list-style: none; display: flex; gap: clamp(16px, 2vw, 32px); }
 .nav a { color: var(--hdr-link); font-weight: 600; text-decoration: none; white-space: nowrap; padding-block: 6px; border-bottom: 2px solid transparent; transition: color .2s; }

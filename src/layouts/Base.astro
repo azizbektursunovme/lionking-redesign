@@ -50,6 +50,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     {hideFromSearch ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0e0e10" />
+    <link rel="icon" href={url('favicon.ico')} sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href={url('brand/favicon-32.png')} />
     <link rel="apple-touch-icon" href={url('brand/apple-touch-icon.png')} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
