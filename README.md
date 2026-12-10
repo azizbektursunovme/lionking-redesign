@@ -81,6 +81,10 @@ Xarita: `src/data/us-map.json` (`node scripts/build-us-map.mjs`, bosh ofis koord
 
 ## Forma API (dasturchi uchun)
 
-Narx so'rash: `POST PUBLIC_QUOTE_ENDPOINT`, JSON: `pickup, delivery, pickupDate, freightType, equipment, commodity, weightLbs, name, company, email, phone, notes, smsConsent, source, submittedAt`.
-Ariza: `POST PUBLIC_APPLY_ENDPOINT`, JSON: `name, email, phone, position, experience, cdl, message, source, submittedAt`.
-2xx javob = yuborildi, boshqasi = xato. API boshqa domenda bo'lsa, CORS'da sayt domenini ruxsat eting.
+Formalar Lion King backend'i (`ItSoft-dev/Lion-King-frontend` dagi eski formalar ishlatgan API) bilan bir xil maydonlarni yuboradi, shuning uchun arizalar admin paneldagi **Quotes** va **Applications** bo'limlariga tushadi.
+Asosiy saytda (Next.js ichida) `PUBLIC_QUOTE_ENDPOINT=/api/quotes`, `PUBLIC_APPLY_ENDPOINT=/api/applications`: Next.js'ning `/api/*` proksisi backend'ga uzatadi.
+
+- Narx so'rash: `POST PUBLIC_QUOTE_ENDPOINT`, JSON: `name, company, email, phone, origin, destination, freight_type, weight_lbs, pickup_date, message`. Yuk tavsifi, jihoz va SMS roziligi `message` ichida.
+- Ariza: `POST PUBLIC_APPLY_ENDPOINT`, JSON: `name, email, phone, license_type` (`cdl-a`/`cdl-b`/`none`), `experience` (`new`/`1-3`/`3-5`/`5+`), `message` (birinchi qatorda lavozim).
+
+2xx javob = yuborildi, boshqasi = xato.

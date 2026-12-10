@@ -43,7 +43,7 @@ const endpoint = import.meta.env.PUBLIC_APPLY_ENDPOINT ?? '';
         </div>
         <div class="field">
           <label class="label" for="a-phone">Phone</label>
-          <div class="input-wrap"><Icon name="phone" /><input class="input" id="a-phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9()+.\s-]{10,20}" placeholder="(614) 555-0100" aria-describedby="a-phone-err" /></div>
+          <div class="input-wrap"><Icon name="phone" /><input class="input" id="a-phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9\s\(\)\+\.\-]{10,20}" placeholder="(614) 555-0100" aria-describedby="a-phone-err" /></div>
           <p class="field-error" id="a-phone-err"></p>
         </div>
       </div>
@@ -186,10 +186,17 @@ const endpoint = import.meta.env.PUBLIC_APPLY_ENDPOINT ?? '';
       errorBox.hidden = true;
       if (!validate()) return;
       const d = new FormData(form);
+      const t = (k: string) => String(d.get(k) ?? '').trim();
+      // Same fields and values as the Lion King backend's POST /api/applications (admin: Applications).
+      const license: Record<string, string> = { 'class-a': 'cdl-a', 'class-b': 'cdl-b', none: 'none' };
+      const experience: Record<string, string> = { 'Less than 1 year': 'new', '1 to 3 years': '1-3', '3 to 5 years': '3-5', '5+ years': '5+' };
+      const positionSelect = form.querySelector<HTMLSelectElement>('[name="position"]');
+      const position = positionSelect?.selectedOptions[0]?.textContent?.trim() || t('position');
       const payload = {
-        name: d.get('name'), email: d.get('email'), phone: d.get('phone'),
-        position: d.get('position'), experience: d.get('experience'), cdl: d.get('cdl'),
-        message: d.get('message') || null, source: 'website-driver-application', submittedAt: new Date().toISOString(),
+        name: t('name'), email: t('email'), phone: t('phone'),
+        license_type: license[t('cdl')] ?? t('cdl'),
+        experience: experience[t('experience')] ?? t('experience'),
+        message: [`Position: ${position}`, t('message')].filter(Boolean).join('\n'),
       };
       setSending(true);
       try {

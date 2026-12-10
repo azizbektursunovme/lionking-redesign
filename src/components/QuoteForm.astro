@@ -145,7 +145,7 @@ const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT ?? '';
           <label class="label" for="phone">Phone</label>
           <div class="input-wrap">
             <Icon name="phone" />
-            <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="(614) 555-0100" pattern="[0-9()+.\s-]{10,20}" aria-describedby="phone-err" />
+            <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="(614) 555-0100" pattern="[0-9\s\(\)\+\.\-]{10,20}" aria-describedby="phone-err" />
           </div>
           <p class="field-error" id="phone-err"></p>
         </div>
@@ -163,10 +163,12 @@ const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT ?? '';
       <label class="consent">
         <input type="checkbox" name="smsConsent" value="yes" />
         <span>
-          <strong>Text me about this quote (optional).</strong>{' '}
-          {company.legalName} may send text messages about your request and shipment. Message frequency varies.
-          Message and data rates may apply. Reply STOP to opt out or HELP for help. You do not need to agree to
-          get a quote. See our <a href={url('privacy-policy/')}>Privacy Policy</a> and <a href={url('terms-of-service/')}>Terms of Service</a>.
+          <!-- SMS consent: same wording as the live site's A2P-registered disclosure (Lion-King-frontend e5401f7). -->
+          By checking this box, I consent to receive text messages related to shipment updates, dispatch and pickup
+          notifications, appointment scheduling, delivery reminders, and billing notifications from Lion King Transport.
+          You can reply 'STOP' at any time to opt out. Message and data rates may apply. Message frequency may vary,
+          text HELP to {company.phone} for assistance. For more information, please refer to our
+          <a href={url('privacy-policy/')}>Privacy Policy</a> and <a href={url('terms-of-service/')}>Terms of Service</a> on our website.
         </span>
       </label>
       <div class="form-actions">
@@ -302,28 +304,33 @@ const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT ?? '';
       if (!validate()) return;
 
       const data = new FormData(form);
+      const text = (k: string) => String(data.get(k) ?? '').trim();
+      const equipmentLabel: Record<string, string> = { 'semi-53ft': "53' dry van (semi)", 'cargo-van': 'Cargo van', 'not-sure': 'Not sure' };
+      // Same fields as the Lion King backend's POST /api/quotes (the quote list in the admin panel).
+      // Fields the backend has no column for go into the message.
+      const message = [
+        text('notes'),
+        `Commodity: ${text('commodity')}`,
+        `Equipment: ${equipmentLabel[text('equipment')] ?? text('equipment')}`,
+        `SMS consent: ${data.get('smsConsent') === 'yes' ? 'yes' : 'no'}`,
+      ].filter(Boolean).join('\n');
       const payload = {
-        pickup: data.get('pickup'),
-        delivery: data.get('delivery'),
-        pickupDate: data.get('pickupDate'),
-        freightType: data.get('freightType'),
-        equipment: data.get('equipment'),
-        commodity: data.get('commodity'),
-        weightLbs: data.get('weight') ? Number(String(data.get('weight')).replace(/,/g, '')) : null,
-        name: data.get('name'),
-        company: data.get('company') || null,
-        email: data.get('email'),
-        phone: data.get('phone'),
-        notes: data.get('notes') || null,
-        smsConsent: data.get('smsConsent') === 'yes',
-        source: 'website-quote-form',
-        submittedAt: new Date().toISOString(),
+        name: text('name'),
+        company: text('company'),
+        email: text('email'),
+        phone: text('phone'),
+        origin: text('pickup'),
+        destination: text('delivery'),
+        freight_type: text('freightType'),
+        weight_lbs: text('weight').replace(/,/g, ''),
+        pickup_date: text('pickupDate'),
+        message,
       };
 
       setSending(true);
       try {
         await send(payload);
-        summary.textContent = `Load from ${payload.pickup} to ${payload.delivery}, pickup ${payload.pickupDate}.`;
+        summary.textContent = `Load from ${payload.origin} to ${payload.destination}, pickup ${payload.pickup_date}.`;
         previewNote.hidden = Boolean(endpoint);
         form.hidden = true;
         if (previewBanner) previewBanner.hidden = true;

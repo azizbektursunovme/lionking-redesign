@@ -27,7 +27,7 @@ import { url } from '../lib/url';
     </div>
     <div class="field">
       <label class="label" for="qq-phone">Phone</label>
-      <input class="input" id="qq-phone" type="tel" autocomplete="tel" required pattern="[0-9()+.\s-]{10,20}" aria-describedby="qq-phone-err" />
+      <input class="input" id="qq-phone" type="tel" autocomplete="tel" required pattern="[0-9\s\(\)\+\.\-]{10,20}" aria-describedby="qq-phone-err" />
       <p class="field-error" id="qq-phone-err"></p>
     </div>
     <button class="btn btn--primary btn--block" type="submit">Continue to quote</button>
